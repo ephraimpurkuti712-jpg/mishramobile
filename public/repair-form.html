@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mishra Mobile customer repair service request form">
+<title>Mishra Mobile — Repair Service Form</title>
+<link rel="icon" type="image/png" href="./assets/logo/logo.png">
+<style>
+:root{
+  --navy:#003376;
+  --navy-2:#062b5e;
+  --orange:#F59E0B;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#14213d;
+  --muted:#64748b;
+  --border:#d9e2ef;
+  --success:#15803d;
+  --danger:#dc2626;
+  --shadow:0 12px 35px rgba(0,51,118,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.5;
+}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.top-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:var(--navy);font-weight:700;font-size:13px;background:#fff;
+  border:1px solid var(--border);padding:8px 14px;border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,51,118,.06);transition:.15s;
+}
+.back-link:hover{background:#eef4fc;border-color:#b8cceb}
+.header{
+  background:linear-gradient(135deg,var(--navy),#0754a4);
+  color:white;border-radius:18px;padding:24px 28px;margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{
+  width:68px;height:68px;border-radius:15px;background:white;
+  display:grid;place-items:center;padding:8px;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.brand h1{margin:0;font-size:30px;letter-spacing:-.8px}
+.brand h1 span{color:var(--orange)}
+.brand p{margin:3px 0 0;opacity:.88;font-size:13px;letter-spacing:1.2px}
+.header-right{margin-left:auto;text-align:right}
+.tagline{font-size:16px;font-weight:800}
+.fast{font-size:12px;opacity:.8;margin-top:4px}
+.header-row{display:flex;align-items:center}
+.form-title{
+  background:white;border:1px solid var(--border);border-left:6px solid var(--orange);
+  border-radius:12px;padding:16px 18px;margin-bottom:18px;box-shadow:0 4px 16px rgba(0,0,0,.04)
+}
+.form-title h2{margin:0;color:var(--navy);font-size:22px}
+.form-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  margin:16px 0;overflow:hidden;box-shadow:0 5px 20px rgba(0,51,118,.05)
+}
+.section-head{
+  background:var(--navy);color:#fff;padding:12px 16px;font-size:16px;font-weight:800;
+  display:flex;align-items:center;gap:9px
+}
+.section-head .num{width:27px;height:27px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#111;font-size:13px}
+.section-body{padding:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:13px;color:#243b5a}
+.req{color:var(--danger)}
+input,select,textarea{
+  width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;
+  font:inherit;color:var(--text);background:#fff;outline:none;transition:.15s;
+}
+input:focus,select:focus,textarea:focus{border-color:#3980c9;box-shadow:0 0 0 3px rgba(0,83,164,.10)}
+textarea{min-height:105px;resize:vertical}
+.help{font-size:11px;color:var(--muted)}
+.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.check{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--border);padding:10px;
+  border-radius:9px;background:#fbfdff;cursor:pointer
+}
+.check input{width:auto;margin:0;accent-color:var(--navy)}
+.condition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.notice{
+  background:#fff8e6;border:1px solid #f7d78c;color:#674b00;padding:12px;border-radius:9px;
+  font-size:12px;margin-top:14px
+}
+.actions{
+  display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:18px 0 8px
+}
+button{
+  border:0;border-radius:10px;padding:12px 18px;font:700 14px inherit;cursor:pointer
+}
+.primary{background:var(--navy);color:white}
+.primary:hover{background:#062a61}
+.secondary{background:white;color:var(--navy);border:1px solid var(--border)}
+.orange{background:var(--orange);color:#111}
+.danger{background:#fee2e2;color:#991b1b}
+.status{min-height:22px;text-align:center;font-size:13px;font-weight:700;margin:8px 0}
+.status.ok{color:var(--success)}
+.status.err{color:var(--danger)}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
+.footer strong{color:var(--navy)}
+.hidden{display:none}
+.signature-box{border:1px dashed #aab8ca;border-radius:10px;padding:12px}
+canvas{width:100%;height:150px;border:1px solid var(--border);border-radius:8px;background:white;touch-action:none}
+.sig-actions{display:flex;justify-content:flex-end;margin-top:7px}
+@media(max-width:760px){
+  .container{padding:12px}
+  .header{padding:18px}
+  .header-right{display:none}
+  .logo{width:56px;height:56px;padding:6px}
+  .brand h1{font-size:24px}
+  .grid,.meta,.grid-3{grid-template-columns:1fr}
+  .check-grid{grid-template-columns:1fr 1fr}
+  .condition-grid{grid-template-columns:1fr 1fr}
+  .section-body{padding:14px}
+}
+@media(max-width:460px){
+  .check-grid,.condition-grid{grid-template-columns:1fr}
+  .actions button{width:100%}
+}
+@page{size:A4 portrait;margin:5mm}
+@media print{
+  *{box-sizing:border-box!important}
+  html,body{width:210mm;height:297mm;margin:0!important;padding:0!important;background:#fff!important;font-size:7.5pt!important;line-height:1.18!important}
+  body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .container{width:200mm!important;max-width:200mm!important;margin:0!important;padding:0!important}
+  .top-nav{display:none!important}
+  .header{height:22mm!important;margin:0 0 3mm!important;padding:3.5mm 5mm!important;border-radius:3mm!important;box-shadow:none!important}
+  .brand{gap:3mm!important}.logo{width:14mm!important;height:14mm!important;border-radius:2.5mm!important;padding:1.5mm!important;box-shadow:none!important}
+  .brand h1{font-size:17pt!important;letter-spacing:-.3px!important}.brand p{font-size:6.5pt!important;letter-spacing:.6px!important;margin-top:0!important}
+  .header-right{display:block!important}.tagline{font-size:9pt!important}.fast{font-size:6.5pt!important}
+  .form-title{padding:2.2mm 3mm!important;margin:0 0 2.5mm!important;border-left-width:1.5mm!important;border-radius:2mm!important;box-shadow:none!important}
+  .form-title h2{font-size:12pt!important}.form-title p{font-size:6.5pt!important;margin:0!important}
+  .meta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3mm!important;margin-top:1.5mm!important}
+  .field{gap:1mm!important}label{font-size:6.5pt!important}
+  input,select,textarea{padding:1.35mm 1.8mm!important;min-height:6.5mm!important;border-radius:1.2mm!important;font-size:7pt!important}
+  textarea{min-height:15mm!important;height:15mm!important}
+  .card{margin:0 0 2mm!important;border-radius:2mm!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .section-head{padding:1.5mm 2.5mm!important;font-size:8.5pt!important;min-height:7mm!important}
+  .section-head .num{width:5mm!important;height:5mm!important;font-size:6.5pt!important}
+  .section-body{padding:2mm 2.5mm!important}.grid{gap:2mm!important}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .check-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1mm!important}
+  .condition-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1mm!important}
+  .check{padding:1mm 1.3mm!important;min-height:5.5mm!important;border-radius:1mm!important;font-size:6.5pt!important;gap:1.2mm!important}
+  .check input{transform:scale(.75)!important;margin:0!important}.help{font-size:5.5pt!important}
+  .notice{padding:1.5mm!important;margin-top:1.5mm!important;font-size:5.7pt!important}
+  .signature-box{padding:1.5mm!important;margin-top:1.5mm!important}canvas{height:13mm!important;width:100%!important}
+  .sig-actions,.actions,.status,.footer{display:none!important}
+  .card .section-body{padding-top:1.7mm!important;padding-bottom:1.7mm!important}
+  textarea[name="problem"]{height:18mm!important;min-height:18mm!important}
+  textarea[name="diagnosis"]{height:13mm!important;min-height:13mm!important}
+  form{margin:0!important;padding:0!important}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <a class="back-link" href="./index.html">&larr; Back to Store</a>
+  </div>
+
+  <header class="header">
+    <div class="header-row">
+      <div class="brand">
+        <div class="logo">
+          <img src="./assets/logo/logo.png" alt="Mishra Mobile Logo">
+        </div>
+        <div>
+          <h1>Mishra <span>Mobile</span></h1>
+          <p>MOBILE REPAIRING & ACCESSORIES</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="tagline">Your Phone • Our Care</div>
+        <div class="fast">Fast &nbsp;|&nbsp; Reliable &nbsp;|&nbsp; Affordable</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="form-title">
+    <h2>Customer Service / Repair Request</h2>
+    <p>Please complete the form below. Fields marked <span class="req">*</span> are required. <span class="print-note">Shop copy — A4 single-page format</span></p>
+    <div class="meta">
+      <div class="field"><label>Service / Job No.</label><input id="jobNo" readonly></div>
+      <div class="field"><label>Date & Time</label><input id="createdAt" readonly></div>
+    </div>
+  </div>
+
+  <form id="repairForm">
+    <section class="card">
+      <div class="section-head"><span class="num">1</span> Customer Details</div>
+      <div class="section-body">
+        <div class="grid">
+          <div class="field"><label>Full Name <span class="req">*</span></label><input name="name" required placeholder="Customer name"></div>
+          <div class="field"><label>Phone Number <span class="req">*</span></label><input name="phone" required type="tel" placeholder="98XXXXXXXX"></div>
+          <div class="field"><label>Alternate Phone</label><input name="altPhone" type="tel" placeholder="Optional"></div>
+          <div class="field"><label>Email</label><input name="email" type="email" placeholder="Optional"></div>
+          <div class="field full"><label>Address</label><input name="address" placeholder="Address / locality"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><span class="num">2</span> Device Details</div>
+      <div class="section-body">
+        <div class="grid">
+          <div class="field">
+            <label>Brand <span class="req">*</span></label>
+            <select name="brand" required>
+              <option value="">Select brand</option><option>Samsung</option><option>Apple</option><option>Xiaomi</option>
+              <option>Oppo</option><option>Vivo</option><option>Realme</option><option>OnePlus</option>
+              <option>Honor</option><option>Google Pixel</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Model <span class="req">*</span></label><input name="model" required placeholder="e.g. Galaxy A55"></div>
+          <div class="field"><label>IMEI / Serial No.</label><input name="imei" inputmode="numeric" placeholder="If available"></div>
+          <div class="field"><label>Color</label><input name="deviceColor" placeholder="e.g. Black"></div>
+        </div>
+
+        <div style="margin-top:16px">
+          <label>Device Condition</label>
+          <div class="condition-grid" style="margin-top:7px">
+            <label class="check"><input type="checkbox" name="condition" value="New"> New</label>
+            <label class="check"><input type="checkbox" name="condition" value="Used"> Used</label>
+            <label class="check"><input type="checkbox" name="condition" value="Warranty"> Under Warranty</label>
+            <label class="check"><input type="checkbox" name="condition" value="Out of Warranty"> Out of Warranty</label>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <label>Accessories Received</label>
+          <div class="condition-grid" style="margin-top:7px">
+            <label class="check"><input type="checkbox" name="accessories" value="Charger"> Charger</label>
+            <label class="check"><input type="checkbox" name="accessories" value="Cable"> Cable</label>
+            <label class="check"><input type="checkbox" name="accessories" value="SIM Card"> SIM Card</label>
+            <label class="check"><input type="checkbox" name="accessories" value="Memory Card"> Memory Card</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><span class="num">3</span> Problem / Service Required</div>
+      <div class="section-body">
+        <label>Repair / Service Type <span class="req">*</span></label>
+        <div class="check-grid" style="margin-top:7px">
+          <label class="check"><input type="checkbox" name="service" value="Screen Replacement"> Screen Replacement</label>
+          <label class="check"><input type="checkbox" name="service" value="Battery Replacement"> Battery Replacement</label>
+          <label class="check"><input type="checkbox" name="service" value="Charging Port Repair"> Charging Port Repair</label>
+          <label class="check"><input type="checkbox" name="service" value="Software Issue"> Software Issue</label>
+          <label class="check"><input type="checkbox" name="service" value="Unlock / Password Reset"> Unlock / Password Reset</label>
+          <label class="check"><input type="checkbox" name="service" value="Camera Repair"> Camera Repair</label>
+          <label class="check"><input type="checkbox" name="service" value="Speaker / Mic Repair"> Speaker / Mic Repair</label>
+          <label class="check"><input type="checkbox" name="service" value="Motherboard Repair"> Motherboard Repair</label>
+          <label class="check"><input type="checkbox" name="service" value="Back Panel Replacement"> Back Panel Replacement</label>
+          <label class="check"><input type="checkbox" name="service" value="Water / Liquid Damage"> Water / Liquid Damage</label>
+          <label class="check"><input type="checkbox" name="service" value="Accessories Installation"> Accessories Installation</label>
+          <label class="check"><input type="checkbox" name="service" value="Other"> Other</label>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <label>Problem Description <span class="req">*</span></label>
+          <textarea name="problem" required placeholder="Describe the problem, symptoms, physical damage, or customer request..."></textarea>
+        </div>
+
+        <div class="grid" style="margin-top:15px">
+          <div class="field"><label>Estimated Cost (NPR)</label><input name="estimate" type="number" min="0" step="1" placeholder="Optional"></div>
+          <div class="field"><label>Expected Delivery Date</label><input name="deliveryDate" type="date"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><span class="num">4</span> Device Security & Data</div>
+      <div class="section-body">
+        <div class="grid">
+          <div class="field">
+            <label>Screen Lock / PIN</label>
+            <input name="pin" type="password" autocomplete="off" placeholder="Only if required for testing">
+            <span class="help">Store this securely. Avoid collecting credentials unless necessary.</span>
+          </div>
+          <div class="field">
+            <label>Data Backup Status</label>
+            <select name="backup">
+              <option>Customer has backed up data</option>
+              <option>Customer has not backed up data</option>
+              <option>Backup not required</option>
+              <option>Unknown / discuss with customer</option>
+            </select>
+          </div>
+        </div>
+        <div class="notice"><strong>Important:</strong> Repairs can involve data loss or device reset. The customer should back up important data before service. Do not ask customers to provide banking, email, or other sensitive passwords.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><span class="num">5</span> Technician / Shop Use</div>
+      <div class="section-body">
+        <div class="grid grid-3">
+          <div class="field"><label>Received By</label><input name="receivedBy" placeholder="Staff name"></div>
+          <div class="field"><label>Technician</label><input name="technician" placeholder="Technician name"></div>
+          <div class="field"><label>Final Cost (NPR)</label><input name="finalCost" type="number" min="0" step="1"></div>
+          <div class="field full"><label>Technician Diagnosis / Notes</label><textarea name="diagnosis" placeholder="Internal notes, parts used, repair findings, etc."></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><span class="num">6</span> Customer Agreement & Signature</div>
+      <div class="section-body">
+        <label class="check" style="align-items:flex-start">
+          <input type="checkbox" name="agreement" required>
+          <span>I confirm that the information provided is correct and authorize Mishra Mobile to inspect and service my device. I understand that repair cost may change after diagnosis and that the shop is not responsible for data loss caused by repair or pre-existing device issues.</span>
+        </label>
+        <div class="signature-box" style="margin-top:15px">
+          <label>Customer Digital Signature</label>
+          <canvas id="signature" width="900" height="300"></canvas>
+          <div class="sig-actions"><button type="button" class="secondary" id="clearSig">Clear Signature</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="secondary" id="newJob">New Form</button>
+      <button type="button" class="secondary" id="printBtn">Print / Save PDF</button>
+      <button type="button" class="orange" id="saveBtn">Save Form</button>
+      <button type="submit" class="primary">Submit Repair Request</button>
+    </div>
+    <div id="status" class="status" aria-live="polite"></div>
+  </form>
+
+  <footer class="footer">
+    <strong>Mishra Mobile</strong> • Mobile Repairing & Accessories • Your Phone, Our Care
+  </footer>
+</div>
+
+<script>
+(() => {
+  const form = document.getElementById('repairForm');
+  const jobNo = document.getElementById('jobNo');
+  const createdAt = document.getElementById('createdAt');
+  const status = document.getElementById('status');
+  const canvas = document.getElementById('signature');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, hasSignature = false, submittedJobNo = null;
+
+  function getTodayStamp(){
+    const now = new Date();
+    return now.getFullYear().toString().slice(-2)
+      + String(now.getMonth()+1).padStart(2,'0')
+      + String(now.getDate()).padStart(2,'0');
+  }
+  function getNextJobNo(){
+    const stamp = getTodayStamp();
+    const key = 'mishra_job_counter_' + stamp;
+    const n = Number(localStorage.getItem(key) || 0) + 1;
+    return `MM-${stamp}-${String(n).padStart(4,'0')}`;
+  }
+  function advanceJobCounter(){
+    const stamp = getTodayStamp();
+    const key = 'mishra_job_counter_' + stamp;
+    const n = Number(localStorage.getItem(key) || 0) + 1;
+    localStorage.setItem(key, n);
+  }
+  function setMeta(){
+    submittedJobNo = null;
+    jobNo.value = getNextJobNo();
+    createdAt.value = new Date().toLocaleString();
+  }
+  function show(msg, type='ok'){
+    status.textContent = msg;
+    status.className = 'status ' + type;
+    setTimeout(()=>{status.textContent='';status.className='status'}, 4500);
+  }
+  function getData(){
+    const fd = new FormData(form);
+    const obj = {};
+    for (const [k,v] of fd.entries()){
+      if (k === 'service' || k === 'condition' || k === 'accessories'){
+        if (!obj[k]) obj[k] = [];
+        obj[k].push(v);
+      } else if (k !== 'agreement') obj[k] = v;
+    }
+    obj.jobNo = jobNo.value;
+    obj.createdAt = createdAt.value;
+    obj.signature = hasSignature ? canvas.toDataURL('image/png') : '';
+    return obj;
+  }
+  function saveLocal(){
+    const data = getData();
+    const key = 'mishra_repair_' + data.jobNo;
+    localStorage.setItem(key, JSON.stringify(data));
+    localStorage.setItem('mishra_last_repair', JSON.stringify(data));
+    show(`Saved locally as ${data.jobNo}.`);
+  }
+
+  function clearForm(){
+    form.reset(); ctx.clearRect(0,0,canvas.width,canvas.height); hasSignature=false;
+    setMeta(); show('New repair form created.');
+  }
+
+  function pos(e){
+    const r=canvas.getBoundingClientRect();
+    const p=e.touches ? e.touches[0] : e;
+    return {x:(p.clientX-r.left)*canvas.width/r.width,y:(p.clientY-r.top)*canvas.height/r.height};
+  }
+  function start(e){drawing=true; const p=pos(e); ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault();}
+  function move(e){if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();hasSignature=true;e.preventDefault();}
+  function end(){drawing=false;}
+  ctx.lineWidth=3; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#003376';
+  canvas.addEventListener('mousedown',start); canvas.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  canvas.addEventListener('touchstart',start,{passive:false}); canvas.addEventListener('touchmove',move,{passive:false});
+  canvas.addEventListener('touchend',end);
+  document.getElementById('clearSig').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasSignature=false};
+
+  document.getElementById('saveBtn').onclick=()=>{
+    if(!form.reportValidity()) return;
+    saveLocal();
+  };
+  document.getElementById('printBtn').onclick=()=>window.print();
+  document.getElementById('newJob').onclick=()=>{if(confirm('Start a new repair form? Unsaved changes will be cleared.')) clearForm();};
+
+  form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    if(!form.reportValidity()) return;
+    saveLocal();
+    if (submittedJobNo !== jobNo.value) {
+      submittedJobNo = jobNo.value;
+      advanceJobCounter();
+    }
+    show(`Repair request ${submittedJobNo} submitted! Next job will be ${getNextJobNo()}.`);
+  });
+
+  // Preview the next available Job No. without advancing the counter until submit.
+  if(!jobNo.value) setMeta();
+})();
+</script>
+</body>
+</html>

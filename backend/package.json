@@ -1,0 +1,15 @@
+{
+  "name": "mishra-mobile-care-backend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js + SQLite backend API and /admin portal for Mishra Mobile Care",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
